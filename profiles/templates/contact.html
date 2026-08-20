@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 20px 0;
+            border-bottom: #e8491d 3px solid;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        header h1 {
+            float: left;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header nav {
+            float: right;
+            margin-top: 5px;
+        }
+
+        header nav a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            padding-left: 15px;
+        }
+
+        header nav a:hover {
+            color: #e8491d;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        #contact-section {
+            padding: 40px 0;
+            background: #ffffff;
+            margin-top: 30px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #35424a;
+        }
+
+        /* Form Layout */
+        .form-group {
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 20px auto 0 auto;
+            background: #35424a;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background: #e8491d;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            margin-top: 40px;
+            color: #ffffff;
+            background-color: #35424a;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Links -->
+    <header>
+        <div class="container">
+            <h1>My Web Space</h1>
+            <nav>
+                <a href="{%url 'homepage'%}">Home</a>
+                <a href="#">About</a>
+                <a href="{% url 'servicepage' %}">Services</a>
+                <a href="{% url 'contactpage' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Contact Form Section -->
+    <div class="container">
+        <section id="contact-section">
+            <h2>Get In Touch</h2>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required placeholder="How can we help?">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Type your message here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Bottom Footer bar -->
+    <footer>
+        <p>My Simple Website &copy; 2026. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>

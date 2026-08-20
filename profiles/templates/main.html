@@ -1,0 +1,64 @@
+{% extends "master.html" %}
+
+{% block title %}
+  My Personal Page
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Styling specific only to the Homepage banner layout */
+    .showcase {
+        background: #35424a;
+        color: #ffffff;
+        text-align: center;
+        padding: 60px 20px;
+        margin-top: 30px;
+        border-radius: 5px;
+    }
+    .showcase h2 { 
+        font-size: 40px; 
+        margin: 0 0 10px 0; 
+    }
+    .showcase p { 
+        font-size: 18px; 
+        color: #c0c0c0; 
+        margin: 0;
+    }
+
+    /* Core details content list spacing */
+    .content-card h3 {
+        color: #35424a;
+        margin-top: 25px;
+    }
+    .content-card h3:first-child {
+        margin-top: 0;
+    }
+    .content-card ul {
+        padding-left: 20px;
+    }
+    .content-card li {
+        margin-bottom: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Main Hero Banner Section -->
+<section class="showcase">
+    <h2>Welcome To My Website</h2>
+    <p>This is a lightweight, responsive, and minimalist HTML starter page designed to get your project moving quickly.</p>
+</section>
+
+<!-- Page Body Content -->
+<section class="content-card">
+    <h3>About This Page</h3>
+    <p>You can edit this plain text file using any code editor. To change the layout or add new elements, simply add standard HTML markup to the body tag or customize the styles in the embedded layout head.</p>
+    
+    <h3>Next Steps</h3>
+    <ul>
+        <li>Modify headings and paragraph descriptions to fit your personal or business brand.</li>
+        <li>Incorporate images or link an external stylesheet configuration file.</li>
+        <li>Build separate secondary HTML text files to stitch together a full navigation experience.</li>
+    </ul>
+</section>
+{% endblock %}

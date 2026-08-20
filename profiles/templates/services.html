@@ -1,0 +1,84 @@
+{% extends "master.html" %}
+
+{% block title %}
+  Our Members
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Styling specific only to the Members List container */
+    #members-section {
+        padding: 40px 0;
+        background: #ffffff;
+        margin-top: 30px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #35424a;
+        margin-bottom: 25px;
+    }
+
+    .member-list {
+        list-style: none;
+        padding: 0 20px;
+        margin: 0;
+    }
+
+    .member-item {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+    }
+
+    .member-item:last-child {
+        border-bottom: none;
+    }
+
+    .member-item::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: #e8491d;
+        border-radius: 50%;
+        margin-right: 15px;
+    }
+
+    /* Style for the member link text */
+    .member-link {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .member-link:hover {
+        color: #e8491d;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section id="members-section">
+    <h2>Registered Members</h2>
+    
+    <ul class="member-list">
+        {% for x in mymembers %}
+            <li class="member-item">
+                <!-- Added missing closing </a> tag to fix your original code -->
+                <a href="{% url 'detailspage' id=x.id %}" class="member-link">
+                    <strong>{{ x.firstname }}</strong>&nbsp;{{ x.lastname }}
+                </a>
+            </li>
+        {% empty %}
+            <li class="member-item" style="color: #888; justify-content: center;">
+                No members found in the system.
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

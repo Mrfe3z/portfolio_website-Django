@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Page</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 20px 0;
+            border-bottom: #e8491d 3px solid;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        header h1 {
+            float: left;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header nav {
+            float: right;
+            margin-top: 5px;
+        }
+
+        header nav a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            padding-left: 15px;
+        }
+
+        header nav a:hover {
+            color: #e8491d;
+            font-weight: bold;
+        }
+
+        /* Hero Showcase Section */
+        #showcase {
+            min-height: 300px;
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        #showcase h2 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        #showcase p {
+            font-size: 18px;
+            color: #c0c0c0;
+        }
+
+        /* Main Content Section */
+        #main-content {
+            padding: 40px 0;
+            background: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            margin-top: 20px;
+            color: #ffffff;
+            background-color: #35424a;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Links -->
+    <header>
+        <div class="container">
+            <h1>My Web Space</h1>
+            <nav>
+                <a href="{% url 'homepage' %}">Home</a>
+                <a href="#">About</a>
+                <a href="{% url 'servicepage' %}">Services</a>
+                <a href="{% url 'contactpage' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Hero Banner Section -->
+    <section id="showcase">
+        <div class="container">
+            <h2>Welcome To My Website</h2>
+            <p>This is a lightweight, responsive, and minimalist HTML starter page designed to get your project moving quickly.</p>
+        </div>
+    </section>
+
+    <!-- Page Body Content -->
+    <section id="main-content">
+        <div class="container">
+            <h3>About This Page</h3>
+            <p>You can edit this plain text file using any code editor. To change the layout or add new elements, simply add standard HTML markup to the body tag or customize the styles in the embedded layout head.</p>
+            
+            <h3>Next Steps</h3>
+            <ul>
+                <li>Modify headings and paragraph descriptions to fit your personal or business brand.</li>
+                <li>Incorporate images or link an external stylesheet configuration file.</li>
+                <li>Build separate secondary HTML text files to stitch together a full navigation experience.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Bottom Footer bar -->
+    <footer>
+        <p>My Simple Website &copy; 2026. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>

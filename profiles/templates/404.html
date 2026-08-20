@@ -1,0 +1,79 @@
+{% extends "master.html" %}
+
+{% block title %}
+  404 - Page Not Found
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Styling unique to the error container layout */
+    .error-container {
+        text-align: center;
+        padding: 60px 20px;
+        background: #ffffff;
+        margin-top: 40px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .error-code {
+        font-size: 120px;
+        font-weight: bold;
+        color: #35424a;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .error-accent-line {
+        width: 60px;
+        height: 4px;
+        background-color: #e8491d;
+        margin: 20px auto;
+        border-radius: 2px;
+    }
+
+    .error-container h2 {
+        color: #35424a;
+        font-size: 28px;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .error-container p {
+        color: #666;
+        font-size: 16px;
+        max-width: 500px;
+        margin: 0 auto 30px auto;
+    }
+
+    /* Interactive Action Button to guide them back */
+    .home-btn {
+        display: inline-block;
+        background: #35424a;
+        color: #ffffff;
+        padding: 12px 30px;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-weight: bold;
+        font-size: 14px;
+        border-radius: 4px;
+        transition: background 0.2s ease;
+    }
+
+    .home-btn:hover {
+        background: #e8491d;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-code">404</div>
+    <div class="error-accent-line"></div>
+    <h2>Oops! Page Not Found</h2>
+    <p>The layout path you are trying to reach doesn't exist, has been moved, or is completely temporary missing from our system.</p>
+    
+    <!-- Uses your dynamic homepage route variable to skip them back out safely -->
+    <a href="{% url 'homepage' %}" class="home-btn">Return to Homepage</a>
+</div>
+{% endblock %}

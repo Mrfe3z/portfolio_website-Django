@@ -1,0 +1,83 @@
+{% extends "master.html" %}
+
+{% block title %}
+  {{ mymember.firstname }} {{ mymember.lastname }} - Profile
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Profile Card Card Panel */
+    #profile-section {
+        padding: 40px;
+        background: #ffffff;
+        margin-top: 40px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        color: #35424a;
+        margin-top: 0;
+        font-size: 28px;
+        border-bottom: 2px solid #f4f4f9;
+        padding-bottom: 15px;
+    }
+
+    .info-group {
+        margin: 20px 0;
+        font-size: 16px;
+        text-align: left;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 4px;
+        border-left: 4px solid #e8491d;
+    }
+
+    .info-group label {
+        font-weight: bold;
+        color: #35424a;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    /* Back Navigation Link Styling */
+    .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: #e8491d;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section id="profile-section">
+    <h2>{{ mymember.firstname }} {{ mymember.lastname }}</h2>
+    
+    <div class="info-group">
+        <label>Age</label>
+        {{ mymember.age }}
+    </div>
+
+    <div class="info-group">
+        <label>Phone Number</label>
+        {{ mymember.phone }}
+    </div>
+
+    <div class="info-group">
+        <label>Member Since</label>
+        {{ mymember.joined_date }}
+    </div>
+
+    <!-- Dynamic URL link to step directly back into the primary servicepage list structure -->
+    <a href="{% url 'servicepage' %}" class="back-link">&larr; Back to Members</a>
+</section>
+{% endblock %}

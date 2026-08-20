@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Web Space{% endblock %}</title>
+    <style>
+        /* Unified Global Style Scheme */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 20px 0;
+            border-bottom: #e8491d 3px solid;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        header h1 {
+            float: left;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header nav {
+            float: right;
+            margin-top: 5px;
+        }
+
+        header nav a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            padding-left: 15px;
+        }
+
+        header nav a:hover {
+            color: #e8491d;
+            font-weight: bold;
+        }
+
+        .content-card {
+            padding: 40px;
+            background: #ffffff;
+            margin-top: 40px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            padding: 20px;
+            margin-top: 40px;
+            color: #ffffff;
+            background-color: #35424a;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Header Navigation with your explicit URL names -->
+    <header>
+        <div class="container">
+            <h1>My Web Space</h1>
+            <nav>
+                <a href="{% url 'homepage' %}">Home</a>
+                <a href="{% url 'servicepage' %}">Services</a>
+                <a href="{% url 'contactpage' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main dynamic content inject point -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>My Simple Website &copy; 2026. Built with Django.</p>
+    </footer>
+
+</body>
+</html>

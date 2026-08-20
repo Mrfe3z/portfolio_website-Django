@@ -1,0 +1,10 @@
+from django.contrib import admin
+from .models import ContactMessages
+# Register your models here.
+
+
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('email', 'message', 'created_at',)
+
+
+admin.site.register(ContactMessages, ContactAdmin)
